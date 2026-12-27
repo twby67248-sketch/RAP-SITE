@@ -1,110 +1,156 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090914">
-<title>RAP SITE | دنیای موزیک کردی و رپ</title>
+<title>RAP SITE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#090914;--panel:#111225;--panel2:#171931;--line:#292b4d;--purple:#9b5cff;--blue:#36c8ff;--muted:#a8aac5;--white:#f7f7ff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% 0%,#28134a 0,transparent 35%),radial-gradient(ellipse at 90% 22%,#092e48 0,transparent 30%),var(--bg);color:var(--white);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
-button,input{font:inherit}
-.wrap{width:min(1120px,92%);margin:auto}
-header{padding:24px 0 18px;border-bottom:1px solid #ffffff12;background:#090914bb;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{direction:ltr;font-size:26px;font-weight:900;letter-spacing:1.5px;background:linear-gradient(90deg,var(--blue),#fff,var(--purple));color:transparent;background-clip:text}
-.tag{color:var(--muted);font-size:13px}
-.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:28px}
-.eyebrow{color:var(--blue);font-size:13px;letter-spacing:2px;font-weight:700}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.35;margin:10px 0 12px;font-weight:900}
-.grad{background:linear-gradient(90deg,#48d5ff,#b28aff);background-clip:text;color:transparent}
-.sub{color:#b9bad0;line-height:2;font-size:16px;max-width:620px}
-.hero-art{min-height:235px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#251047,#102c4a 65%,#17142c);display:grid;place-items:center;box-shadow:0 20px 70px #5517a544;position:relative;overflow:hidden}
-.disc{width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 7px,#292941 8px 10px);border:8px solid #6e52b7;box-shadow:0 0 45px #a45bff88;display:grid;place-items:center}
-.disc:after{content:"RAP";width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:900;color:#080816;direction:ltr}
-.searchrow{display:flex;gap:10px;margin:12px 0 28px}
-.search{flex:1;background:#121429;border:1px solid var(--line);border-radius:14px;padding:14px 17px;color:white;outline:none}
-.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 16px}
-h2{font-size:22px;margin:0}
-.small{color:var(--muted);font-size:13px}
-.categories{display:flex;gap:10px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#121429;color:#d9d9ed;padding:10px 17px;border-radius:999px;cursor:pointer;transition:.2s}
-.chip:hover,.chip.active{background:linear-gradient(100deg,#6e3bc0,#176d9c);border-color:transparent;color:#fff;box-shadow:0 6px 24px #5a36b855}
-.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:110px}
-.track{display:flex;align-items:center;gap:14px;padding:13px;background:linear-gradient(120deg,#15172d,#101222);border:1px solid #ffffff12;border-radius:17px;min-width:0}
-.cover{width:58px;height:58px;flex:none;border-radius:13px;background:linear-gradient(135deg,#7337b9,#1c9fc1);display:grid;place-items:center;font-size:24px;box-shadow:0 5px 20px #0005}
-.track-info{min-width:0;flex:1}
-.track-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track-info span{font-size:12px;color:var(--muted)}
-.play{border:0;border-radius:50%;width:40px;height:40px;background:linear-gradient(135deg,var(--purple),#287bc5);color:white;cursor:pointer;font-size:17px}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-.upload{margin:0 0 34px;padding:24px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(120deg,#17132b,#101b2c)}
-.upload p{color:var(--muted);line-height:1.9;margin:6px 0 16px}
-.file-label{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:linear-gradient(100deg,#7944c8,#147da6);cursor:pointer;font-weight:700}
-#fileInput{display:none}
-footer{padding:22px 0 105px;color:#777b9c;text-align:center;font-size:12px}
-.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#0d0e1bf2;border-top:1px solid #ffffff1c;backdrop-filter:blur(18px);padding:12px 0}
-.player-inner{display:flex;align-items:center;gap:13px}
-.now{min-width:0;flex:1}
-.now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.now span{color:var(--muted);font-size:11px}
-.controls{display:flex;gap:8px;align-items:center}
-.ctrl{border:1px solid #ffffff20;background:#1a1c35;color:#fff;width:37px;height:37px;border-radius:50%;cursor:pointer}
-.ctrl.main{background:linear-gradient(135deg,var(--purple),#167ca8);border:0;width:42px;height:42px}
-#progress{width:100%;accent-color:#9b5cff;display:block;margin-top:8px}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:180px}.disc{width:135px;height:135px}.tracks{grid-template-columns:1fr}.tag{display:none}.player-inner{gap:8px}.controls{gap:5px}}
+body{margin:0;background:#090914;color:#fff;font-family:Tahoma,sans-serif}
+header{padding:22px;text-align:center;background:#15132a;border-bottom:1px solid #7545b9}
+.logo{font-size:30px;font-weight:bold;color:#9d70ff;direction:ltr}
+main{width:92%;max-width:950px;margin:auto}
+.hero{text-align:center;padding:35px 10px}
+h1{font-size:35px}
+h1 span{color:#a76aff}
+p{color:#aaa;line-height:2}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #45416b;background:#15152a;color:white;font-size:15px;margin:12px 0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.categories button{background:#242044;color:white;border:1px solid #51427e;padding:11px 15px;border-radius:20px}
+h2{margin-top:30px}
+.song{background:#17172c;padding:15px;border:1px solid #343052;border-radius:15px;margin:12px 0;display:flex;align-items:center;gap:12px}
+.cover{background:linear-gradient(135deg,#9b5cff,#168bc1);width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:24px}
+.info{flex:1;min-width:0}
+.info b{display:block}
+.info small{color:#aaa}
+.play{background:#8c55e8;color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:18px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#151426;border-top:1px solid #7650b5;padding:13px;z-index:5}
+.player-inner{max-width:950px;margin:auto;display:flex;align-items:center;gap:12px}
+.now{flex:1;min-width:0}
+.now b,.now small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now small{color:#aaa;margin-top:5px}
+.controls{display:flex;gap:6px}
+.controls button{background:#30264c;color:white;border:0;border-radius:50%;width:38px;height:38px}
+#progress{width:100%;margin:8px 0 0;accent-color:#a66aff}
+footer{text-align:center;color:#777;padding:30px 0 130px}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">RAP SITE</div><div class="tag">دنیای موزیک کردی و رپ</div></div></header>
-<main class="wrap">
+<header><div class="logo">RAP SITE</div><p>دنیای رپ فارسی، رپ کردی و ریمیکس</p></header>
+<main>
 <section class="hero">
- <div><div class="eyebrow">YOUR MUSIC · YOUR SPACE</div><h1>صدای خودتو<br><span class="grad">پیدا کن</span></h1><p class="sub">خانه‌ی رپ کردی، آهنگ‌های کردی، موزیک‌های غمگین و ریمیکس‌ها. بگرد، انتخاب کن و گوش بده.</p></div>
- <div class="hero-art"><div class="disc"></div></div>
+<h1>صدای خودتو <span>پیدا کن</span></h1>
+<p>به دنیای موسیقی خوش اومدی؛ آهنگ انتخاب کن و گوش بده.</p>
 </section>
-<div class="searchrow"><input id="search" class="search" placeholder="اسم آهنگ یا خواننده رو جست‌وجو کن..." aria-label="جست‌وجوی آهنگ"></div>
-<div class="section-title"><h2>دسته‌بندی موسیقی</h2><span class="small">سبک موردعلاقه‌ات رو انتخاب کن</span></div>
-<div class="categories" id="categories">
- <button class="chip active" data-cat="همه">✦ همه آهنگ‌ها</button><button class="chip" data-cat="رپ کردی">♬ رپ کردی</button><button class="chip" data-cat="آهنگ کردی">♪ آهنگ کردی</button><button class="chip" data-cat="غمگین">♡ آهنگ غمگین</button><button class="chip" data-cat="ریمیکس">⟳ ریمیکس</button>
+
+<input id="search" placeholder="جست‌وجوی آهنگ یا خواننده...">
+
+<div class="categories">
+<button onclick="filterSongs('همه')">همه</button>
+<button onclick="filterSongs('رپ کردی')">رپ کردی</button>
+<button onclick="filterSongs('رپ فارسی')">رپ فارسی</button>
+<button onclick="filterSongs('غمگین')">غمگین</button>
+<button onclick="filterSongs('ریمیکس')">ریمیکس</button>
 </div>
-<div class="section-title"><h2>آهنگ‌ها</h2><span class="small" id="count">۵ آهنگ</span></div>
-<div class="tracks" id="tracks"></div>
-<section class="upload"><h2>آهنگ خودت رو اضافه کن</h2><p>فقط فایل‌هایی رو انتخاب کن که مالک اون‌ها هستی یا اجازه‌ی پخش و انتشارشون رو داری. فایل انتخابی روی همین دستگاه پخش می‌شه.</p><label class="file-label" for="fileInput">＋ انتخاب فایل صوتی</label><input id="fileInput" type="file" accept="audio/*"></section>
+
+<h2>🎵 آهنگ‌ها</h2>
+<div id="songs"></div>
+
+<h2>🎧 پخش آهنگ از گوشی</h2>
+<p>فایل صوتی مجاز خودت رو انتخاب کن تا در همین دستگاه پخش بشه.</p>
+<input type="file" id="fileInput" accept="audio/*">
 </main>
-<footer>RAP SITE © — ساخته‌شده برای عاشقان موسیقی کردی و رپ</footer>
-<div class="player"><div class="wrap"><div class="player-inner"><div class="cover" style="width:42px;height:42px">♫</div><div class="now"><b id="nowTitle">هنوز آهنگی انتخاب نشده</b><span id="nowArtist">RAP SITE</span></div><div class="controls"><button class="ctrl" id="prev" title="قبلی">⏮</button><button class="ctrl main" id="toggle" title="پخش">▶</button><button class="ctrl" id="next" title="بعدی">⏭</button></div></div><input id="progress" type="range" min="0" max="100" value="0"></div></div>
-<audio id="audio"></audio>
+
+<footer>RAP SITE ©</footer>
+
+<div class="player">
+<div class="player-inner">
+<div class="now">
+<b id="title">هنوز آهنگی انتخاب نشده</b>
+<small id="artist">RAP SITE</small>
+</div>
+<div class="controls">
+<button onclick="previous()">⏮</button>
+<button onclick="toggle()" id="toggle">▶</button>
+<button onclick="next()">⏭</button>
+</div>
+</div>
+<input type="range" id="progress" min="0" max="100" value="0">
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
 <script>
 const songs=[
- {title:"نمونه رپ کردی",artist:"آهنگ نمونه",cat:"رپ کردی"},
- {title:"آواز کردی",artist:"هنرمند نمونه",cat:"آهنگ کردی"},
- {title:"شب‌های تنهایی",artist:"هنرمند نمونه",cat:"غمگین"},
- {title:"ریمیکس احساسی",artist:"RAP SITE Mix",cat:"ریمیکس"},
- {title:"باران",artist:"هنرمند نمونه",cat:"غمگین"}
+{title:"سونامی",artist:"RAP SITE",cat:"ریمیکس",url:"./Sonami%20%282%29.mp3"},
+{title:"علی سورنا",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"یاس",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"هیچکس",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"شایع",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"رضا پیشرو",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"بهرام",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"حصین",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"فدایی",artist:"رپ فارسی",cat:"رپ فارسی",url:""},
+{title:"رپ کردی",artist:"مجموعه کردی",cat:"رپ کردی",url:""},
+{title:"رپ کردی غمگین",artist:"مجموعه کردی",cat:"غمگین",url:""},
+{title:"ریمیکس غمگین",artist:"RAP SITE",cat:"ریمیکس",url:""}
 ];
+
+const audio=document.getElementById("audio");
 let current=-1,filter="همه";
-const $=s=>document.querySelector(s), audio=$("#audio");
+
 function render(){
- const q=$("#search").value.trim().toLowerCase();
- const shown=songs.map((s,i)=>({...s,i})).filter(s=>(filter==="همه"||s.cat===filter)&&(`${s.title} ${s.artist} ${s.cat}`).toLowerCase().includes(q));
- $("#count").textContent=shown.length+" آهنگ";
- $("#tracks").innerHTML=shown.length?shown.map(s=>`<article class="track"><div class="cover">♫</div><div class="track-info"><b>${esc(s.title)}</b><span>${esc(s.artist)} · ${esc(s.cat)}</span></div><button class="play" data-play="${s.i}" aria-label="پخش">▶</button></article>`).join(""):'<div class="empty">آهنگی با این مشخصات پیدا نشد.</div>';
+let q=document.getElementById("search").value.toLowerCase();
+let list=songs.map((s,i)=>({...s,i})).filter(s=>(filter==="همه"||s.cat===filter)&&(`${s.title} ${s.artist}`).toLowerCase().includes(q));
+document.getElementById("songs").innerHTML=list.map(s=>`
+<div class="song">
+<div class="cover">♫</div>
+<div class="info"><b>${s.title}</b><small>${s.artist} · ${s.cat}</small></div>
+<button class="play" onclick="selectSong(${s.i})">▶</button>
+</div>`).join("")||"<p>موردی پیدا نشد.</p>";
 }
-function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function selectSong(i){current=i;const s=songs[i];$("#nowTitle").textContent=s.title;$("#nowArtist").textContent=s.artist;audio.src=s.url||"";if(s.url){audio.play().catch(()=>{});$("#toggle").textContent="Ⅱ"}else{$("#toggle").textContent="▶";$("#nowArtist").textContent=s.artist+" · برای پخش، فایل صوتی خودت را اضافه کن"}}
-$("#tracks").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(b)selectSong(Number(b.dataset.play))});
-$("#categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;filter=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("#search").addEventListener("input",render);
-$("#fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);songs.unshift({title:f.name.replace(/\.[^.]+$/,''),artist:"فایل انتخاب‌شده از دستگاه",cat:"آهنگ من",url});filter="همه";document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("active",i===0));$("#search").value="";render();selectSong(0)});
-$("#toggle").onclick=()=>{if(current<0)return;if(!audio.src)return;if(audio.paused){audio.play();$("#toggle").textContent="Ⅱ"}else{audio.pause();$("#toggle").textContent="▶"}};
-$("#prev").onclick=()=>{if(current>0)selectSong(current-1)};
-$("#next").onclick=()=>{if(current<songs.length-1)selectSong(current+1)};
-audio.ontimeupdate=()=>{if(audio.duration)$("#progress").value=audio.currentTime/audio.duration*100};
-$("#progress").oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$("#progress").value/100};
-audio.onended=()=>{if(current<songs.length-1)selectSong(current+1)};
+
+function selectSong(i){
+current=i;
+let s=songs[i];
+document.getElementById("title").textContent=s.title;
+document.getElementById("artist").textContent=s.artist;
+if(!s.url){
+document.getElementById("artist").textContent+=" · فایل پخش برای این مورد اضافه نشده";
+audio.pause();
+document.getElementById("toggle").textContent="▶";
+return;
+}
+audio.src=s.url;
+audio.play().then(()=>document.getElementById("toggle").textContent="Ⅱ").catch(()=>{
+document.getElementById("artist").textContent="فایل پیدا نشد؛ نام و محل فایل را بررسی کن";
+});
+}
+
+function toggle(){
+if(current<0)return;
+if(audio.paused)audio.play().then(()=>document.getElementById("toggle").textContent="Ⅱ");
+else{audio.pause();document.getElementById("toggle").textContent="▶";}
+}
+function previous(){if(current>0)selectSong(current-1);}
+function next(){if(current<songs.length-1)selectSong(current+1);}
+function filterSongs(c){filter=c;render();}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("fileInput").addEventListener("change",e=>{
+let f=e.target.files[0];if(!f)return;
+songs.unshift({title:f.name,artist:"فایل گوشی",cat:"آهنگ من",url:URL.createObjectURL(f)});
+filter="همه";document.getElementById("search").value="";
+render();selectSong(0);
+});
+audio.addEventListener("timeupdate",()=>{
+if(audio.duration)document.getElementById("progress").value=audio.currentTime/audio.duration*100;
+});
+document.getElementById("progress").addEventListener("input",e=>{
+if(audio.duration)audio.currentTime=audio.duration*e.target.value/100;
+});
+audio.addEventListener("ended",next);
 render();
 </script>
-</body></html>
+</body>
+</html>
